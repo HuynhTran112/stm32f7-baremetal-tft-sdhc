@@ -1,26 +1,6 @@
 /**
  * @file sdram.c
- * @brief Cấu hình ngoại vi FMC và chu trình khởi tạo JEDEC SDRAM cho STM32F746G-DISCO
- *
- * Tra cứu phần cứng bo mạch Discovery:
- * - Chip SDRAM: Micron MT48LC4M32B2B5-6A (128-Mbit, truy xuất 16-bit data = 8 MB)
- * - Địa chỉ bắt đầu: 0xC0000000 (FMC SDRAM Bank 1)
- * - Ánh xạ chân GPIO từ sơ đồ nguyên lý bo mạch (UM1907 Section 6.11 & Table 7/8/9):
- *   * SDCKE0: PC3 (AF12) - LƯU Ý: PC3, KHÔNG PHẢI PH2!
- *   * SDNE0:  PH3 (AF12)
- *   * SDNWE:  PH5 (AF12)
- *   * SDCLK:  PG8 (AF12)
- *   * SDNRAS: PF11 (AF12)
- *   * SDNCAS: PG15 (AF12)
- *   * Bank Address: BA0(PG4), BA1(PG5) (AF12)
- *   * Address A0..A11:
- *     PF0..PF5 (A0..A5), PF12..PF15 (A6..A9), PG0..PG1 (A10..A11) (AF12)
- *   * Data Mask: NBL0(PE0), NBL1(PE1) (AF12)
- *   * Data D0..D15:
- *     PD14(D0), PD15(D1), PD0(D2), PD1(D3) (AF12)
- *     PE7(D4), PE8(D5), PE9(D6), PE10(D7), PE11(D8) (AF12)
- *     PE12(D9), PE13(D10), PE14(D11), PE15(D12) (AF12)
- *     PD8(D13), PD9(D14), PD10(D15) (AF12) - LƯU Ý: PD8..PD10, KHÔNG PHẢI PH8..PH10!
+ * @brief Bare-metal FMC external 8 MB SDRAM initialization (108 MHz, 16-bit bus, CAS 2, JEDEC 5-step sequence) and integrity self-test.
  */
 
 #include "sdram.h"

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="452" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.6" fill="#0F172A">STM32F746 BARE-METAL 60 FPS VIDEO &amp; SDHC ARCHITECTURE</text>
+  <text x="932" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#64748B">216 MHz Over-Drive · Direct RM0385 Registers · No HAL / LL</text>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- ==================== COL 1: STORAGE & INPUT (x=24..288) ==================== -->
+  <rect x="24" y="66" width="264" height="366" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="40" y="80" width="84" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="82" y="93.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0F766E">INPUT &amp; IO</text>
+  <text x="134" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Storage &amp; Controls</text>
+
+  <!-- MicroSD Media -->
+  <rect x="40" y="116" width="232" height="78" rx="8" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="52" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MicroSD SDHC Card (FAT32)</text>
+  <text x="52" y="157" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">480x272 RGB565 (.BIN / .RAW)</text>
+  <text x="52" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748B">261,120 Bytes / Frame (510 LBA)</text>
+
+  <!-- SDMMC1 Driver + Card Detect -->
+  <rect x="40" y="208" width="232" height="98" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">SDMMC1 4-Bit Bus @ 48 MHz</text>
+  <text x="52" y="249" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0F766E">BYPASS=1 · CMD18 Multi-Block</text>
+  <text x="52" y="267" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">8x Unrolled FIFO Read (PC8..12)</text>
+  <text x="52" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#B91C1C">PC13 Slot Switch (3x Debounce)</text>
+
+  <!-- FT5336 Touch & Button -->
+  <rect x="40" y="320" width="232" height="94" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">FT5336 Touch &amp; User Key</text>
+  <text x="52" y="361" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">I2C3 @ 400 kHz (PH7 / PH8 AF4)</text>
+  <text x="52" y="379" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">EXTI13 Falling Latch (PI13)</text>
+  <text x="52" y="397" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B">PI11 Button: Cycle / Hold Play</text>
+
+  <line x1="156" y1="194" x2="156" y2="204" stroke="#0D9488" stroke-width="1.7" marker-end="url(#arr-t)"/>
+
+  <!-- ==================== COL 2: CORTEX-M7 ENGINE (x=336..624) ==================== -->
+  <rect x="336" y="66" width="288" height="366" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.7" filter="url(#sh)"/>
+  <text x="480" y="91" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4338CA">Cortex-M7 Core @ 216 MHz</text>
+  <text x="480" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">7 Flash WS · ART + I-Cache ON · D-Cache OFF</text>
+
+  <!-- 1. ChaN FatFs -->
+  <rect x="352" y="122" width="256" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="364" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">ChaN FatFs (Read-Only Bridge)</text>
+  <text x="364" y="163" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">Root Scan (.BIN / .RAW Metadata)</text>
+  <text x="364" y="181" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">Frame-Aligned f_lseek &amp; f_read</text>
+  <text x="364" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#4338CA">Streams Directly into Back Buffer</text>
+
+  <!-- 2. UI Overlay (DMA2D + Font8x8) -->
+  <rect x="352" y="218" width="256" height="84" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="364" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">UI Overlay &amp; Standby Renderer</text>
+  <text x="364" y="259" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">DMA2D R2M FillRect: Toolbar &amp; Bars</text>
+  <text x="364" y="277" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">8x8 Bitmap Font: Live FPS &amp; MM:SS</text>
+  <text x="364" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748B">(Video Pixels Bypass DMA2D)</text>
+
+  <!-- 3. Media Player & Fail-Safe FSM -->
+  <rect x="352" y="316" width="256" height="98" rx="8" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.4"/>
+  <text x="364" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Playback &amp; Fail-Safe Standby FSM</text>
+  <text x="364" y="357" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#475569">· Touch File Menu (4s Auto-Play)</text>
+  <text x="364" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#475569">· +-2s Skip, Pause &amp; Scrub Seek Bar</text>
+  <text x="364" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#B91C1C">· Card Pull -&gt; Color-Bar Standby (No Reset)</text>
+
+  <line x1="480" y1="316" x2="480" y2="306" stroke="#4F46E5" stroke-width="1.6" marker-end="url(#arr-i)"/>
+
+  <!-- ==================== COL 3: SDRAM & LTDC DISPLAY (x=672..936) ==================== -->
+  <rect x="672" y="66" width="264" height="366" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="688" y="80" width="80" height="20" rx="5" fill="#E0F2FE"/>
+  <text x="728" y="93.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0369A1">SCANOUT</text>
+  <text x="778" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">SDRAM &amp; LTDC</text>
+
+  <!-- FMC 8MB SDRAM -->
+  <rect x="688" y="116" width="232" height="108" rx="8" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="700" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">FMC 8 MB SDRAM @ 108 MHz</text>
+  <text x="700" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">16-Bit Bus · CAS 2 · JEDEC Init</text>
+  <rect x="700" y="167" width="208" height="21" rx="4" fill="#E0F2FE"/>
+  <text x="804" y="181" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0369A1">FB0: 0xC0000000 (255 KB)</text>
+  <rect x="700" y="193" width="208" height="21" rx="4" fill="#CCFBF1"/>
+  <text x="804" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0F766E">FB1: 0xC0040000 (255 KB)</text>
+
+  <!-- LTDC Controller -->
+  <rect x="688" y="238" width="232" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="700" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">LTDC Display Controller</text>
+  <text x="700" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#0369A1">VBlank Reload (LTDC_SRCR_VBR)</text>
+  <text x="700" y="297" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">Atomic Ping-Pong Pointer Swap</text>
+  <text x="700" y="313" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748B">Layer 1 RGB565 · Zero Tearing</text>
+
+  <!-- 4.3" TFT LCD -->
+  <rect x="688" y="336" width="232" height="78" rx="8" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="700" y="358" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">4.3" Rocktech IPS TFT</text>
+  <text x="700" y="377" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">480 x 272 RGB · 60.0 FPS</text>
+  <text x="700" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#0369A1">9.6 MHz Pixel Clock (PLLSAI)</text>
+
+  <line x1="804" y1="224" x2="804" y2="234" stroke="#0284C7" stroke-width="1.7" marker-end="url(#arr-b)"/>
+  <line x1="804" y1="322" x2="804" y2="332" stroke="#0284C7" stroke-width="1.7" marker-end="url(#arr-b)"/>
+
+  <!-- ==================== ZERO-CROSSING INTER-COLUMN WIRES ==================== -->
+  <!-- Left 1: SDMMC1 Data -> FatFs (y=163..244 at x=304) -->
+  <path d="M 272 244 L 304 244 L 304 163 L 348 163" fill="none" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <!-- Left 2: PC13 Card Detect -> Fail-Safe FSM (y=286..342 at x=312) -->
+  <path d="M 272 286 L 312 286 L 312 342 L 348 342" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+  <!-- Left 3: Touch/Button -> Playback FSM (straight horizontal y=378) -->
+  <line x1="272" y1="378" x2="348" y2="378" stroke="#0D9488" stroke-width="1.7" marker-end="url(#arr-t)"/>
+
+  <!-- Right 1: FatFs Frame Stream -> SDRAM Back Buffer (straight horizontal y=163) -->
+  <line x1="608" y1="163" x2="684" y2="163" stroke="#0284C7" stroke-width="1.9" marker-end="url(#arr-b)"/>
+  <!-- Right 2: UI Overlay -> SDRAM Back Buffer (y=198..256 at x=646) -->
+  <path d="M 608 256 L 646 256 L 646 198 L 684 198" fill="none" stroke="#4F46E5" stroke-width="1.7" marker-end="url(#arr-i)"/>
+  <!-- Right 3: FSM VBlank Swap Trigger -> LTDC (y=282..356 at x=646) -->
+  <path d="M 608 356 L 646 356 L 646 282 L 684 282" fill="none" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-b)"/>
+</svg>

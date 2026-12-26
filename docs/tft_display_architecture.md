@@ -1,7 +1,7 @@
 ﻿# 🏆 [CHUYÊN ĐỀ ĐỒ HỌA BARE-METAL] CẨM NANG TOÀN DIỆN: FMC SDRAM, LTDC DISPLAY & CHROM-ART DMA2D
 ## Lộ trình 4 Bước: Nguyên Lý Phần Cứng ➔ Tra Cứu RM0385 ➔ Thiết Kế Driver ➔ Phỏng Vấn Chuyên Sâu
 
-> **Tài liệu tham chiếu nền tảng:** [`sdmmc_fatfs_architecture.md`](file:///D:/Project/TFT_video_STM32F7/docs/sdmmc_fatfs_architecture.md) | Xung nhịp hệ thống 216MHz Over-Drive  
+> **Tài liệu tham chiếu nền tảng:** `sdmmc_fatfs_architecture.md` | Xung nhịp hệ thống 216MHz Over-Drive  
 > **Mục tiêu:** Làm chủ từ gốc rễ kiến trúc hiển thị đồ họa cao cấp trên vi điều khiển **STM32F746 (ARM Cortex-M7)**: Cấu hình bộ nhớ ngoài **FMC SDRAM 8 MB (108 MHz)**, tính toán khung thời gian quét song song **LTDC 480x272 @ 60 FPS**, khai thác tối đa bộ tăng tốc phần cứng **Chrom-ART (DMA2D)** với tải CPU 0%, và triệt tiêu 100% hiện tượng rách hình nhờ cơ chế **Tearing-Free Double Buffering (VSYNC Reload `VBR`)**.  
 > **Nguyên tắc kỹ thuật:** **100% thanh ghi Bare-Metal (RM0385, không HAL/LL), cấu trúc modular rõ ràng, dẫn dắt công thức toán học và mổ xẻ 5 bug phần cứng thực tế.**
 

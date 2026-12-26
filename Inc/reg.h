@@ -298,6 +298,32 @@ typedef struct {
 #define GPIOD               ((GPIO_TypeDef *) GPIOD_BASE)
 #define GPIOE               ((GPIO_TypeDef *) GPIOE_BASE)
 #define GPIOF               ((GPIO_TypeDef *) GPIOF_BASE)
+
+/* SYSCFG & EXTI Peripheral Definitions */
+#define SYSCFG_BASE                 (APB2PERIPH_BASE + 0x3800UL)
+#define EXTI_BASE                   (APB2PERIPH_BASE + 0x3C00UL)
+
+typedef struct {
+    volatile uint32_t MEMRMP;
+    volatile uint32_t PMC;
+    volatile uint32_t EXTICR[4];
+    volatile uint32_t RESERVED[2];
+    volatile uint32_t CMPCR;
+} SYSCFG_TypeDef;
+
+typedef struct {
+    volatile uint32_t IMR;
+    volatile uint32_t EMR;
+    volatile uint32_t RTSR;
+    volatile uint32_t FTSR;
+    volatile uint32_t SWIER;
+    volatile uint32_t PR;
+} EXTI_TypeDef;
+
+#define SYSCFG                      ((SYSCFG_TypeDef *) SYSCFG_BASE)
+#define EXTI                        ((EXTI_TypeDef *) EXTI_BASE)
+#define RCC_APB2ENR_SYSCFGEN        (1U << 14)
+
 #define GPIOG               ((GPIO_TypeDef *) GPIOG_BASE)
 #define GPIOH               ((GPIO_TypeDef *) GPIOH_BASE)
 #define GPIOI               ((GPIO_TypeDef *) GPIOI_BASE)
@@ -390,5 +416,23 @@ typedef struct {
 /* SCB Cache Masks */
 #define SCB_CCR_IC                  (1U << 17)
 #define SCB_CCR_DC                  (1U << 16)
+
+/* I2C Bit Masks */
+#define I2C_CR1_PE                  (1U << 0)
+#define I2C_CR2_RD_WRN              (1U << 10)
+#define I2C_CR2_START               (1U << 13)
+#define I2C_CR2_STOP                (1U << 14)
+#define I2C_CR2_AUTOEND             (1U << 25)
+#define I2C_ISR_TXIS                (1U << 1)
+#define I2C_ISR_RXNE                (1U << 2)
+#define I2C_ISR_NACKF               (1U << 4)
+#define I2C_ISR_STOPF               (1U << 5)
+#define I2C_ISR_TC                  (1U << 6)
+#define I2C_ICR_STOPCF              (1U << 5)
+#define I2C_ICR_NACKCF              (1U << 4)
+
+/* SCB CPACR (Coprocessor Access Control Register for FPU) */
+#define SCB_CPACR                   (*(volatile uint32_t *)0xE000ED88UL)
+#define SCB_CPACR_FPU_ENABLE        ((3U << 20) | (3U << 22))
 
 #endif /* REG_H */

@@ -1,7 +1,7 @@
-# Makefile Bare-Metal cho STM32F746G-DISCO
+# Bare-Metal Makefile for STM32F746G-Discovery (60 FPS RGB565 Video & SDHC Player)
 TARGET = tft_video_f7
 
-TOOLCHAIN_PATH = D:/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/
+TOOLCHAIN_PATH ?=
 PREFIX = $(TOOLCHAIN_PATH)arm-none-eabi-
 
 CC      = $(PREFIX)gcc
@@ -17,10 +17,10 @@ FLOAT   = -mfloat-abi=hard
 MCU     = $(CPU) -mthumb $(FPU) $(FLOAT)
 
 INCLUDES = -IInc
-CFLAGS  = $(MCU) $(INCLUDES) -O2 -Wall -fdata-sections -ffunction-sections
+CFLAGS   = $(MCU) $(INCLUDES) -O2 -Wall -fdata-sections -ffunction-sections
 
 LDSCRIPT = STM32F746NGHX_FLASH.ld
-LDFLAGS = $(MCU) -T$(LDSCRIPT) -Wl,-Map=$(TARGET).map,--cref -Wl,--gc-sections
+LDFLAGS  = $(MCU) -T$(LDSCRIPT) -Wl,-Map=$(TARGET).map,--cref -Wl,--gc-sections
 
 C_SOURCES = \
 Src/main.c \
@@ -29,9 +29,10 @@ Src/sdram.c \
 Src/ltdc.c \
 Src/dma2d.c \
 Src/sdmmc.c \
-Src/media_player.c \
 Src/diskio.c \
-Src/ff.c
+Src/ff.c \
+Src/touchscreen.c \
+Src/media_player.c
 
 ASM_SOURCES = \
 Startup/startup_stm32f746nghx.s
@@ -59,7 +60,7 @@ $(TARGET).hex: $(TARGET).elf
 clean:
 	rm -f $(OBJS) $(TARGET).elf $(TARGET).bin $(TARGET).hex $(TARGET).map
 
-flash: $(TARGET).hex
-	"C:/Program Files (x86)/STMicroelectronics/STM32 ST-LINK Utility/ST-LINK Utility/ST-LINK_CLI.exe" -c -P $(TARGET).hex 0x08000000 -V -Rst
+flash: $(TARGET).bin
+	STM32_Programmer_CLI -c port=SWD -w $(TARGET).bin 0x08000000 -v -rst
 
 .PHONY: all clean flash

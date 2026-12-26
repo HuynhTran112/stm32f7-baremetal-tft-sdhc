@@ -1,6 +1,6 @@
 /**
  * @file main.c
- * @brief Điểm vào chính của hệ thống Bare-Metal Media Streamer quản lý tệp tin FAT32 trên STM32F746G-DISCO
+ * @brief Diem vao chinh cua he thong Bare-Metal Media Streamer quan ly tap tin FAT32 tren STM32F746G-DISCO
  */
 
 #include "reg.h"
@@ -10,111 +10,94 @@
 #include "dma2d.h"
 #include "sdmmc.h"
 #include "media_player.h"
+#include "touchscreen.h"
 
 int main(void)
 {
-    /* 0. Bật sáng Green LED1 (PI1) ngay lập tức báo hiệu chip đang chạy */
+    /* 0. Bat sang Green LED1 (PI1) bao hieu chip dang chay */
     RCC->AHB1ENR |= RCC_AHB1ENR_GPIOIEN;
     (void)RCC->AHB1ENR;
     GPIOI->MODER &= ~((3U << 22) | (3U << 2));
     GPIOI->MODER |=  (1U << 2);  /* PI1 = Output */
     GPIOI->PUPDR &= ~(3U << 22);
     GPIOI->PUPDR |=  (2U << 22); /* PI11 = Pull-Down (chong nhieu) */
-    GPIOI->BSRR   =  (1U << 1);  /* Sáng Green LED */
+    GPIOI->BSRR   =  (1U << 1);  /* Sang Green LED */
 
-    /* 1. Khởi tạo xung nhịp 216 MHz */
+    /* 1. Khoi tao xung nhip 216 MHz va I-Cache */
     SysClock_Init();
 
-    /* 2. Cấu hình chân User Button (PI11) và User LED1 (PI1) */
-    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOIEN;
-    (void)RCC->AHB1ENR;
-    GPIOI->MODER &= ~((3U << 22) | (3U << 2));
-    GPIOI->MODER |=  (1U << 2);  /* PI1 = Output (Green LED) */
-    GPIOI->PUPDR &= ~(3U << 22);
-    GPIOI->PUPDR |=  (2U << 22); /* PI11 = Pull-Down (chong nhieu) */
-    GPIOI->BSRR   =  (1U << 1);  /* Bật sáng Green LED */
-
-    /* 3. Khởi tạo bộ nhớ ngoài FMC SDRAM 8 MB */
+    /* 2. Khoi tao bo nho ngoai FMC SDRAM 8 MB */
     SDRAM_Init();
     if (!SDRAM_Test())
     {
-        /* Nếu SDRAM test fail: nháy LED nhanh */
         while (1) { GPIOI->ODR ^= (1U << 1); Delay_ms(100); }
     }
 
-    /* 4. Khởi tạo bộ tăng tốc đồ họa DMA2D */
+    /* 3. Khoi tao bo tang toc do hoa DMA2D */
     DMA2D_Init();
 
-    /* 5. Khởi tạo bộ điều khiển hiển thị LTDC 480x272 @ 60 FPS, bật LCD_DISP và LCD_BL_CTRL */
+    /* 4. Khoi tao bo dieu khien hien thi LTDC 480x272 @ 60 FPS */
     LTDC_Init();
 
-    /* Vòng lặp chính quản lý phát Video và Menu */
+    /* 5. Khoi tao cam ung dien dung FT5336 qua I2C3 */
+    Touch_Init();
+
+    /* Khoi tao man hinh den khoi dong */
+    DMA2D_FillRect(LCD_FRAMEBUFFER_0, 0, 0, LCD_WIDTH, LCD_HEIGHT, COLOR_BLACK);
+
+    /* Vong lap chinh quan ly phat Video va Menu */
     while (1)
     {
-        /* 6. Hiển thị màn hình khởi động (Splash Screen) */
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 0, 0, LCD_WIDTH, LCD_HEIGHT, COLOR_DARKBLUE);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 40, 50, 400, 160, COLOR_NAVY);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 40, 50, 400, 3, COLOR_CYAN);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 40, 207, 400, 3, COLOR_CYAN);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 40, 50, 3, 160, COLOR_CYAN);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 437, 50, 3, 160, COLOR_CYAN);
-
-        /* Dải chỉ thị màu sắc */
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 60, 70, 70, 20, COLOR_RED);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 140, 70, 70, 20, COLOR_GREEN);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 220, 70, 70, 20, COLOR_BLUE);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 300, 70, 120, 20, COLOR_YELLOW);
-
-        /* Thanh tiến trình khởi động: Màu đen nền */
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 60, 140, 360, 26, COLOR_BLACK);
-        DMA2D_FillRect(LCD_FRAMEBUFFER_0, 62, 142, 100, 22, COLOR_CYAN);
-        Delay_ms(200);
-
-        /* 7. Khởi tạo và Mount hệ thống tệp tin FAT32 từ thẻ MicroSD */
-        uint8_t fat_status = MediaPlayer_Init_FAT();
-        if (fat_status == 0)
+        /* 6. Neu chua co the nho: chuyen ngay sang man hinh cho nhieu mau */
+        if (!SD_IsCardPresent())
         {
-            /* Mount thẻ nhớ thành công: Đẩy thanh tiến trình xanh */
-            DMA2D_FillRect(LCD_FRAMEBUFFER_0, 62, 142, 356, 22, COLOR_GREEN);
-            Delay_ms(250);
+            MediaPlayer_RunGraphicsDemo();
+            continue;
+        }
 
-            /* 8. Quét danh sách các file video (.BIN / .RAW) trong thư mục gốc */
-            VideoFileInfo_t video_list[MAX_VIDEO_FILES];
-            uint8_t video_count = MediaPlayer_ScanVideos(video_list, MAX_VIDEO_FILES);
-
-            if (video_count > 0)
+        /* 7. Mount he thong tap tin FAT32 tu the MicroSD */
+        if (MediaPlayer_Init_FAT() != 0)
+        {
+            Delay_ms(80);
+            if (MediaPlayer_Init_FAT() != 0)
             {
-                while (1)
-                {
-                    /* Hiển thị Menu chọn file video trên LCD */
-                    uint8_t chosen_idx = MediaPlayer_SelectVideoUI(video_list, video_count);
-
-                    /* Phát video được chọn */
-                    MediaPlayer_PlayFile(video_list[chosen_idx].filename);
-
-                    /* Khi nhấn User Button để dừng video, vòng lặp while(1) này sẽ
-                     * tự động mở lại Menu chọn file ngay lập tức! */
-                }
-            }
-            else
-            {
-                /* Thẻ nhớ nhận diện OK nhưng không có file video .BIN / .RAW:
-                 * Báo vàng và chuyển sang Demo
-                 */
-                DMA2D_FillRect(LCD_FRAMEBUFFER_0, 62, 142, 356, 22, COLOR_YELLOW);
-                Delay_ms(1000);
                 MediaPlayer_RunGraphicsDemo();
+                continue;
+            }
+        }
+
+        /* 8. Quet danh sach cac file video (.BIN / .RAW) trong the */
+        VideoFileInfo_t video_list[MAX_VIDEO_FILES];
+        uint8_t video_count = MediaPlayer_ScanVideos(video_list, MAX_VIDEO_FILES);
+
+        if (video_count > 0)
+        {
+            while (1)
+            {
+                /* Hien thi Menu chon file video */
+                uint8_t chosen_idx = MediaPlayer_SelectVideoUI(video_list, video_count);
+                if (chosen_idx == 0xFE || !SD_IsCardPresent())
+                {
+                    /* The SD bi rut ra -> ve man hinh nhieu mau ngay lap tuc */
+                    break;
+                }
+
+                /* Phat video duoc chon o 60 FPS */
+                MediaPlayer_PlayFile(video_list[chosen_idx].filename);
+
+                if (!SD_IsCardPresent())
+                {
+                    break;
+                }
             }
         }
         else
         {
-            /* Chưa cắm thẻ nhớ hoặc lỗi thẻ: Báo đỏ và chạy demo */
-            DMA2D_FillRect(LCD_FRAMEBUFFER_0, 62, 142, 356, 22, COLOR_RED);
-            Delay_ms(600);
+            /* Khong co file video: ve man hinh cho */
             MediaPlayer_RunGraphicsDemo();
         }
 
-        Delay_ms(300);
+        Delay_ms(50);
     }
 
     return 0;

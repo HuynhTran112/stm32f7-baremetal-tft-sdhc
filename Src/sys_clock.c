@@ -35,15 +35,17 @@ void SysTick_Init(void)
 
 void CPU_Cache_Enable(void)
 {
-    /* 1. Bat Instruction Cache (I-Cache) giup CPU chay 216 MHz toi da */
-    SCB->ICIALLU = 0UL;
-    __asm volatile ("dsb 0xF" ::: "memory");
-    __asm volatile ("isb 0xF" ::: "memory");
-    SCB->CCR |= SCB_CCR_IC;
+    /* 1. Vo hieu hoa toan bo L1 I-Cache bang thanh ghi ICIALLU chuan tai 0xE000EF50 */
+    *((volatile uint32_t *)0xE000EF50UL) = 0UL;
     __asm volatile ("dsb 0xF" ::: "memory");
     __asm volatile ("isb 0xF" ::: "memory");
 
-    /* 2. Tat D-Cache de tranh xung dot bo nho ngoai SDRAM & DMA2D */
+    /* 2. Bat I-Cache (bit 17) va Branch Prediction (bit 18) */
+    SCB->CCR |= (SCB_CCR_IC | (1U << 18));
+    __asm volatile ("dsb 0xF" ::: "memory");
+    __asm volatile ("isb 0xF" ::: "memory");
+
+    /* 3. Tat D-Cache de tranh xung dot bo nho ngoai SDRAM & DMA2D */
     SCB->CCR &= ~SCB_CCR_DC;
     __asm volatile ("dsb 0xF" ::: "memory");
     __asm volatile ("isb 0xF" ::: "memory");
@@ -51,6 +53,11 @@ void CPU_Cache_Enable(void)
 
 void SysClock_Init(void)
 {
+    /* 0. Kich hoat phan cung FPU Cortex-M7 (CP10 va CP11 Full Access) */
+    SCB_CPACR |= SCB_CPACR_FPU_ENABLE;
+    __asm volatile ("dsb 0xF" ::: "memory");
+    __asm volatile ("isb 0xF" ::: "memory");
+
     /* 1. Bật Power interface clock */
     RCC->APB1ENR |= RCC_APB1ENR_PWREN;
     (void)RCC->APB1ENR;
@@ -121,5 +128,5 @@ void SysClock_Init(void)
     SysTick_Init();
 
     /* 12. Kích hoạt L1 I-Cache và D-Cache */
-    // CPU_Cache_Enable();
+    CPU_Cache_Enable();
 }

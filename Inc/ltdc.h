@@ -23,6 +23,7 @@
 #define COLOR_DARKBLUE      0x0810
 #define COLOR_GRAY          0x8410
 #define COLOR_NAVY          0x000F
+#define COLOR_DARKGREEN     0x03E0
 
 void LTDC_Init(void);
 void LTDC_SetAddress(uint32_t framebuffer_address);

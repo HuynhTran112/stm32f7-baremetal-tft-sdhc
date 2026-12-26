@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file sdmmc.h
  * @brief Giao diện giao tiếp thẻ nhớ MicroSD qua khối SDMMC1 chuẩn SDHC (4GB - 32GB)
  */
@@ -19,6 +19,7 @@
 #define SD_TYPE_SDHC        2U  /* High Capacity (4GB - 32GB, Block Addressing LBA) */
 
 uint8_t SDMMC_Init(void);
+uint8_t SD_IsCardPresent(void);
 uint8_t SDMMC_GetCardType(void);
 const char *SDMMC_GetCardTypeName(void);
 uint8_t SDMMC_ReadSingleBlock(uint32_t block_addr, uint8_t *pBuffer);

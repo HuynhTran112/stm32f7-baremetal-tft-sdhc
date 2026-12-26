@@ -15,7 +15,7 @@
 /* Phân bổ vùng nhớ Double Buffer cho màn hình LCD */
 #define LCD_FRAME_SIZE          (480UL * 272UL * 2UL)   /* 261,120 bytes / frame (RGB565) */
 #define LCD_FRAMEBUFFER_0       (SDRAM_BASE_ADDR)
-#define LCD_FRAMEBUFFER_1       (SDRAM_BASE_ADDR + 0x00040000UL) /* Cách 256 KB */
+#define LCD_FRAMEBUFFER_1       (SDRAM_BASE_ADDR + 0x00040000UL) /* Cach 256 KB */
 
 void SDRAM_Init(void);
 uint8_t SDRAM_Test(void);

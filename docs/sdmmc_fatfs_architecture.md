@@ -4,16 +4,15 @@
 
 > [!IMPORTANT]
 > **TÀI LIỆU THAM CHIẾU NỀN TẢNG:**
-> * Kiến trúc Bare-Metal nền tảng: [`day00_baremetal_foundations.md`](file:///d:/Project/STM32F7/day00_baremetal_foundations.md)
-> * Cấu hình xung nhịp 216MHz: [`day01_learning_guide.md`](file:///d:/Project/STM32F7/day01_learning_guide.md)
-> * Bộ nhớ ngoài FMC SDRAM & LTDC: [`day04_learning_guide.md`](file:///d:/Project/STM32F7/day04_learning_guide.md)
+> * Kiến trúc Bare-Metal nền tảng: `day00_baremetal_foundations.md`
+> * Cấu hình xung nhịp 216MHz: `day01_learning_guide.md`
+> * Bộ nhớ ngoài FMC SDRAM & LTDC: `day04_learning_guide.md`
 > 
 > **MỤC TIÊU CHUYÊN ĐỀ (CHUẨN HÓA THẺ SDHC CHO DỰ ÁN):**
 > 1. **Dự Án Chuẩn Hóa 100% Thẻ Nhớ MicroSD SDHC (4GB - 32GB):** Thẻ SDHC là chuẩn công nghiệp thông dụng nhất hiện nay trong các thiết bị nhúng và ô tô. Tài liệu này tập trung mổ xẻ cơ chế **Block/Sector Addressing (LBA)** của thẻ SDHC (truyền thẳng số thứ tự Sector, tuyệt đối không nhân 512), quá trình đàm phán cờ `HCS = 1` trong `ACMD41` và nhận diện cờ `CCS = 1` trong thanh ghi `OCR`.
 > 2. **Toàn Bộ Lý Thuyết Tập Trung (Single Source of Truth):** Không phân mảnh lý thuyết ở nhiều nơi. Nắm trọn vẹn bản chất giao thức thẻ SDHC, cơ chế bus 4-bit tần số 48 MHz, và kiến trúc 4 phân vùng của hệ thống tệp tin FAT32.
 > 3. **Sơ Đồ Tuần Tự Chuẩn Mực:** Mô hình hóa 8 bước bắt tay khởi tạo thẻ SDHC và luồng đọc ghi dữ liệu tốc độ cao kèm giải quyết xung đột L1 D-Cache Cortex-M7 bằng Mermaid Sequence Diagram.
 > 4. **Mã Nguồn Nguyên Khối (Có Đầu Có Đuôi):** Module driver `sdmmc.h` / `sdmmc.c` tối ưu cho SDHC, tầng cầu nối `diskio.c` cho ChaN FatFs và ứng dụng phát video 60 FPS / Hộp đen ghi dữ liệu CAN Logger.
-> 5. **CẤM TUYỆT ĐỐI DÙNG LATEX:** 100% công thức toán học và đơn vị đo được viết bằng plain text / code block (`48 MHz`, `400 kHz`, `512 bytes`, `15.66 MB/s`).
 
 ---
 
